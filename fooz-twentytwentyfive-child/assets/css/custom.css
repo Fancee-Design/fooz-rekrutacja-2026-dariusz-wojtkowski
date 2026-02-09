@@ -1,0 +1,377 @@
+/* ========================================
+   SITE LAYOUT
+======================================== */
+.site-main {
+    width: 100%;
+    max-width: none;
+    padding: 16px;
+}
+
+main#primary.site-main {
+    display: flex;
+    flex-direction: column;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   SINGLE BOOK
+======================================== */
+.fooz-single-book main#primary {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.fooz-single-book .site-main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.fooz-single-book .entry-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 1em 0;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.fooz-single-book .fooz-book-meta {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    display: flex;
+    gap: 1rem;
+}
+
+.fooz-book-date,
+.fooz-book-genres {
+    background: #ff317b;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1.3em;
+    color: #fff;
+}
+
+.fooz-book-genres a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.fooz-book-genres a:hover {
+    text-decoration: underline;
+}
+
+.fooz-single-book .fooz-book-thumbnail {
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 50%;
+}
+
+.fooz-book-thumbnail img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.fooz-single-book .entry-content {
+    font-size: 2rem;
+    line-height: 1.7;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.fooz-single-book .entry-content p {
+    margin-bottom: 1.2em;
+}
+
+/* ========================================
+   RELATED BOOKS
+======================================== */
+.fooz-related-books-section {
+    margin-bottom: 3rem;
+    border-top: 1px solid #ddd;
+    padding-top: 1.5rem;
+}
+
+.fooz-related-books-section h2 {
+    font-size: 1.8rem;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+}
+
+.fooz-books-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fooz-books-list__item {
+    background: #fff;
+    padding: 24px;
+    border-radius: 6px;
+    border-left: 6px solid #ff317b;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.fooz-books-list__item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.fooz-books-list__title {
+    margin: 0 0 12px 0;
+    font-size: 1.15rem;
+}
+
+.fooz-books-list__title a {
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.fooz-books-list__title a:hover {
+    color: #0073aa;
+}
+
+.fooz-books-list__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.fooz-books-list__date,
+.fooz-books-list__genres {
+    background: #ffd9b1;
+    padding: 4px 10px;
+    border-radius: 0;
+    font-weight: 600;
+}
+
+.fooz-books-list__excerpt {
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   GENRE ARCHIVE
+======================================== */
+.fooz-genre-archive main#primary {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.fooz-genre-archive .site-main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.fooz-genre-archive .archive-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.fooz-genre-archive .archive-title {
+    font-size: 4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #bb1f57 0%, #ff669d 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+.fooz-genre-archive .archive-description {
+    font-size: 2rem;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.fooz-genre-books-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 50px;
+}
+
+.fooz-genre-book {
+    background: white;
+    border-radius: 6px;
+    padding: 32px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.01);
+    transition: all 0.3s ease;
+}
+
+.fooz-genre-book:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.fooz-genre-book__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #303030;
+}
+
+.fooz-genre-book__title a {
+    color: #303030;
+    text-decoration: none;
+}
+
+.fooz-genre-book__title a:hover {
+    color: #0073aa;
+}
+
+.fooz-genre-book__meta {
+    font-size: 1.1rem;
+    color: #A4A4A4;
+    font-style: italic;
+}
+
+.fooz-genre-book__thumb {
+    margin: 1rem 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.fooz-genre-book__thumb img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.fooz-genre-book__excerpt {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* ========================================
+   NAVIGATION & PAGINATION
+======================================== */
+h5.wp-block-site-title {
+    color: #fff;
+    font-family: var(--wp--preset--font-family--ysabeau-office);
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.wp-block-navigation .wp-block-navigation-item__content {
+    color: #b6b6b6 !important;
+}
+
+.wp-block-navigation .wp-block-navigation-item__content:hover {
+    color: #ff317b !important;
+}
+
+.navigation.pagination {
+    text-align: center;
+    margin: 2em;
+}
+
+.page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    margin: 0 4px;
+    padding: 0 12px;
+    background: white;
+    border: 2px solid #e1e5e9;
+    border-radius: 3px;
+    color: #607d8b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.page-numbers:hover,
+.page-numbers.current {
+    background: #fd2f79;
+    border-color: #fd2f79;
+    color: white;
+}
+
+/* ========================================
+   ANIMATIONS & LOGO
+======================================== */
+.fancee-logo-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1em;
+}
+
+.fancee-logo-container img,
+.fancee-logo-container svg {
+    transition: transform 0.25s ease-out;
+    transform-origin: 0% 100%;
+}
+
+.fancee-logo-container:hover img,
+.fancee-logo-container:hover svg {
+    transform: rotate(-30deg);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 1360px) {
+    .wp-block-group.is-content-justification-right.is-layout-flex.wp-block-group-is-layout-flex {
+        width: 24% !important;
+    }
+}
+
+@media (max-width: 1050px) {
+    .wp-block-fooz-faq-accordio,
+    .fooz-book-thumbnail,
+    .fooz-genre-books-list,
+    #fooz-related-books {
+        width: calc(100% - 32px) !important;
+    }
+    
+    .wp-block-site-title {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .fooz-single-book main#primary,
+    .fooz-genre-archive main#primary {
+        padding: 20px 15px;
+    }
+    
+    .fooz-genre-books-list,
+    .fooz-books-list {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .fooz-genre-archive .archive-title {
+        font-size: 2rem;
+    }
+    
+    .has-large-font-size.is-responsive.items-justified-right.no-wrap.wp-block-navigation.is-content-justification-right.is-nowrap.is-layout-flex.wp-block-navigation-is-layout-flex {
+        display: contents;
+    }
+}

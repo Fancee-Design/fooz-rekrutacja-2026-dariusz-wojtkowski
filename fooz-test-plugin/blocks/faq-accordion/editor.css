@@ -1,0 +1,34 @@
+.fooz-faq-accordion {
+    counter-reset: faq-counter;
+}
+
+.fooz-faq-item {
+    counter-increment: faq-counter;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.fooz-faq-item__number::before {
+    content: counter(faq-counter) ".";
+    font-weight: 600;
+    color: #666;
+    margin-right: 0.5rem;
+}
+
+.fooz-faq-item__question {
+    padding: 1rem;
+    border: none;
+    background: none;
+    width: 100%;
+    cursor: pointer;
+}
+
+.fooz-faq-item__answer {
+    padding: 0 1rem 1rem;
+    border-top: 1px solid #eee;
+    max-height: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    transition: none !important;
+}

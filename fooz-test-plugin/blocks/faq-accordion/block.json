@@ -1,0 +1,20 @@
+{
+  "apiVersion": 2,
+  "name": "fooz/faq-accordion",
+  "title": "FAQ Accordion",
+  "category": "widgets",
+  "icon": "editor-help",
+  "description": "Accordion with FAQ items.",
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "FAQ"
+    }
+  },
+  "usesContext": [],
+  "providesContext": {},
+  "textdomain": "fooz-test-plugin"
+}

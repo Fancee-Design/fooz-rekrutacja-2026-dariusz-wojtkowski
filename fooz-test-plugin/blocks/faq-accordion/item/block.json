@@ -1,0 +1,24 @@
+{
+  "apiVersion": 2,
+  "name": "fooz/faq-item",
+  "title": "FAQ Item",
+  "parent": [ "fooz/faq-accordion" ],
+  "category": "widgets",
+  "icon": "info",
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "question": {
+      "type": "string",
+      "source": "html",
+      "selector": ".fooz-faq-item__question-text"
+    },
+    "answer": {
+      "type": "string",
+      "source": "html",
+      "selector": ".fooz-faq-item__answer-text"
+    }
+  },
+  "textdomain": "fooz-test-plugin"
+}
