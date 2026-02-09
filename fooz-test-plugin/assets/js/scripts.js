@@ -43,68 +43,54 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 
-    // FAQ Accordion
-    document.querySelectorAll('.fooz-faq-accordion').forEach(accordion => {
-        accordion.querySelectorAll('.fooz-faq-item').forEach((item, index) => {
-            const numberEl = item.querySelector('.fooz-faq-item__number');
-            const questionBtn = item.querySelector('.fooz-faq-item__question');
-            const answerEl = item.querySelector('.fooz-faq-item__answer');
+	// 2. FAQ ACCORDION
+	const accordions = document.querySelectorAll('.fooz-faq-accordion');
+	accordions.forEach(accordion => {
+		const items = accordion.querySelectorAll('.fooz-faq-item');
+		items.forEach((item, index) => {
+			const numberEl = item.querySelector('.fooz-faq-item__number');
+			const questionButton = item.querySelector('.fooz-faq-item__question');
+			const answerEl = item.querySelector('.fooz-faq-item__answer');
 
-            if (numberEl) numberEl.textContent = `${index + 1}.`;
-            
-            if (!questionBtn || !answerEl) return;
+			if (numberEl) numberEl.textContent = (index + 1) + '.';
 
-            answerEl.style.display = 'none';
+			if (!questionButton || !answerEl) return;
 
-            questionBtn.addEventListener('click', () => {
-                const isOpen = item.classList.contains('is-open');
-                
-                accordion.querySelectorAll('.fooz-faq-item.is-open').forEach(otherItem => {
-                    if (otherItem !== item) {
-                        const otherAnswer = otherItem.querySelector('.fooz-faq-item__answer');
-                        if (otherAnswer) {
-                            otherItem.classList.remove('is-open');
-                            otherAnswer.animate([
-                                { maxHeight: otherAnswer.scrollHeight + 'px', opacity: 1 },
-                                { maxHeight: '0px', opacity: 0 }
-                            ], {
-                                duration: 250,
-                                easing: 'ease-out'
-                            }).onfinish = () => {
-                                otherAnswer.style.display = 'none';
-                                otherAnswer.style.maxHeight = '';
-                                otherAnswer.style.opacity = '';
-                            };
-                        }
-                    }
-                });
+			answerEl.style.display = 'none';
 
-                if (isOpen) {
-                    item.classList.remove('is-open');
-                    answerEl.animate([
-                        { maxHeight: answerEl.scrollHeight + 'px', opacity: 1 },
-                        { maxHeight: '0px', opacity: 0 }
-                    ], {
-                        duration: 250,
-                        easing: 'ease-out'
-                    }).onfinish = () => {
-                        answerEl.style.display = 'none';
-                        answerEl.style.maxHeight = '';
-                        answerEl.style.opacity = '';
-                    };
-                } else {
-                    item.classList.add('is-open');
-                    answerEl.style.display = 'block';
-                    answerEl.style.opacity = '1';
-                    answerEl.animate([
-                        { maxHeight: '0px', opacity: 0 },
-                        { maxHeight: answerEl.scrollHeight + 'px', opacity: 1 }
-                    ], {
-                        duration: 300,
-                        easing: 'ease-in-out'
-                    });
-                }
-            });
-        });
-    });
+			questionButton.addEventListener('click', () => {
+				const isOpen = item.classList.contains('is-open');
+				if (isOpen) {
+					item.classList.remove('is-open');
+					answerEl.style.maxHeight = answerEl.scrollHeight + 'px';
+					answerEl.offsetHeight;
+					answerEl.style.maxHeight = '0';
+					answerEl.style.opacity = '0';
+					setTimeout(() => {
+						answerEl.style.display = 'none';
+						answerEl.style.maxHeight = '';
+						answerEl.style.opacity = '';
+					}, 300);
+				} else {
+					items.forEach(otherItem => {
+						if (otherItem !== item) {
+							const otherAnswer = otherItem.querySelector('.fooz-faq-item__answer');
+							if (otherAnswer && otherItem.classList.contains('is-open')) {
+								otherItem.classList.remove('is-open');
+								otherAnswer.style.maxHeight = otherAnswer.scrollHeight + 'px';
+								otherAnswer.offsetHeight;
+								otherAnswer.style.maxHeight = '0';
+								otherAnswer.style.opacity = '0';
+							}
+						}
+					});
+
+					item.classList.add('is-open');
+					answerEl.style.display = 'block';
+					answerEl.style.opacity = '1';
+					answerEl.style.maxHeight = answerEl.scrollHeight + 'px';
+				}
+			});
+		});
+	});
 });

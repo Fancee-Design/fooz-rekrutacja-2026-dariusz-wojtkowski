@@ -14,6 +14,15 @@ main#primary.site-main {
     margin: 0 auto;
 }
 
+/* Hotfix */
+.wp-block-group.is-content-justification-right.is-layout-flex.wp-block-group-is-layout-flex {
+	width: 44%;
+}
+/* Hotfix */
+.has-large-font-size.is-responsive.items-justified-right.no-wrap.wp-block-navigation.is-content-justification-right.is-nowrap.is-layout-flex {
+	width: 100%;
+}
+
 /* ========================================
    SINGLE BOOK
 ======================================== */
